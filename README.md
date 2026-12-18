@@ -8,9 +8,9 @@ Minimalistic CLI and browser-safe TypeScript core for generating filled PDF docu
 
 ## Available documents
 
-| Template ID | Country | Output documents | Example |
+| Template ID | Country | Output documents | Docs & examples |
 | --- | --- | --- | --- |
-| `pl/zaproszenie` | PL | `wniosek.pdf` (8-page *Wniosek o wpisanie zaproszenia*, Dz.U. 2023 poz. 637) + `oswiadczenie.pdf` (1-page *Oświadczenie właściciela lokalu*) | [example.yaml](documents/pl/zaproszenie/example.yaml) → [wniosek.pdf](documents/pl/zaproszenie/example-output/wniosek.pdf), [oswiadczenie.pdf](documents/pl/zaproszenie/example-output/oswiadczenie.pdf) |
+| `pl/zaproszenie` | PL | `wniosek.pdf` (8-page *Wniosek o wpisanie zaproszenia*) + `oswiadczenie.pdf` (1-page *Oświadczenie właściciela lokalu*) | [README](documents/pl/zaproszenie/README.md) · [example.yaml](documents/pl/zaproszenie/example.yaml) · [wniosek.pdf](documents/pl/zaproszenie/example-output/wniosek.pdf) · [oswiadczenie.pdf](documents/pl/zaproszenie/example-output/oswiadczenie.pdf) |
 
 ## Quick start
 
@@ -54,16 +54,7 @@ Options:
   -v, --version         Show version
 ```
 
-### Notes for `pl/zaproszenie`
-
-Everything for this document lives in [documents/pl/zaproszenie/](documents/pl/zaproszenie/):
-
-- Blank official MUW source templates: [wniosek_o_wpisanie_zaproszenia.pdf](documents/pl/zaproszenie/templates/wniosek_o_wpisanie_zaproszenia.pdf) and [zgoda_wlasciciela_lokalu.docx](documents/pl/zaproszenie/templates/zgoda_wlasciciela_lokalu.docx) (reference form reproduced programmatically as `oswiadczenie.pdf`).
-- Sample config & rendered outputs: [example.yaml](documents/pl/zaproszenie/example.yaml), [example-output/wniosek.pdf](documents/pl/zaproszenie/example-output/wniosek.pdf), [example-output/oswiadczenie.pdf](documents/pl/zaproszenie/example-output/oswiadczenie.pdf).
-- Set `submission.date: null` to leave the filing date on page 1 blank for handwriting.
-- Set `accommodation.owner: null` (or `generate_consent: false` per invitee) to skip `oswiadczenie.pdf`.
-- Any invitee can override `purpose`, `period_from`, `period_to`, `attachments`, `consent_full_name`, or `consent_nationality`.
-- Print `wniosek.pdf` and sign/date **page 6** by hand; have the property owner sign/date `oswiadczenie.pdf` at the bottom right.
+For document-specific instructions, checklists, and sample outputs, see the document's own README (e.g. [documents/pl/zaproszenie/README.md](documents/pl/zaproszenie/README.md)).
 
 ## Using the shared core in a browser
 
@@ -93,6 +84,7 @@ assets/
   fonts/                                # Shared TTF fonts (Arimo, Tinos)
 documents/
   pl/zaproszenie/                       # Everything for one document in one folder
+    README.md                           # Document-specific usage & filing checklist
     index.ts                            # DocumentTemplate definition & exports
     schema.ts                           # Config types, validation, defaults
     yaml.ts                             # YAML parse / stringify

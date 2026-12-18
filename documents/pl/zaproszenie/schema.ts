@@ -1,4 +1,4 @@
-import { ValidationIssue, parseIsoDate, todayIsoDate } from '../../../types.js';
+import { ValidationIssue, parseIsoDate, todayIsoDate } from '../../../src/core/types.js';
 
 export const PL_ZAPROSZENIE_ID = 'pl/zaproszenie';
 

@@ -9,8 +9,8 @@ import {
   drawDottedLine,
   drawFilledDotted,
   drawJustifiedParagraph,
-} from '../../../pdf.js';
-import { AssetLoader, FieldRegion } from '../../../types.js';
+} from '../../../src/core/pdf.js';
+import { AssetLoader, FieldRegion } from '../../../src/core/types.js';
 import {
   InviteeConfig,
   ZaproszenieConfig,

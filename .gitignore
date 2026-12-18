@@ -6,13 +6,13 @@ dist/
 config.yaml
 *.local.yaml
 *.local.yml
-output/
+/output/
 _archive/
 linkedin_comparison.png
 
-# Ignore arbitrary PDFs except bundled template assets
+# Ignore arbitrary personal PDFs except bundled document templates & example outputs
 *.pdf
-!assets/**/*.pdf
+!documents/**/*.pdf
 
 # Logs and OS files
 *.log

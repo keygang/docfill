@@ -12,40 +12,41 @@
     "url": "https://github.com/keygang/docfill.git"
   },
   "bin": {
-    "docfill": "./dist/cli.js"
+    "docfill": "./dist/src/cli.js"
   },
   "exports": {
     ".": {
-      "types": "./dist/core/index.d.ts",
-      "default": "./dist/core/index.js"
+      "types": "./dist/src/core/index.d.ts",
+      "default": "./dist/src/core/index.js"
     },
     "./core": {
-      "types": "./dist/core/index.d.ts",
-      "default": "./dist/core/index.js"
+      "types": "./dist/src/core/index.d.ts",
+      "default": "./dist/src/core/index.js"
     },
     "./node": {
-      "types": "./dist/node.d.ts",
-      "default": "./dist/node.js"
+      "types": "./dist/src/node.d.ts",
+      "default": "./dist/src/node.js"
     },
-    "./templates/pl/zaproszenie": {
-      "types": "./dist/core/templates/pl/zaproszenie/index.d.ts",
-      "default": "./dist/core/templates/pl/zaproszenie/index.js"
+    "./documents/pl/zaproszenie": {
+      "types": "./dist/documents/pl/zaproszenie/index.d.ts",
+      "default": "./dist/documents/pl/zaproszenie/index.js"
     },
-    "./assets/*": "./assets/*"
+    "./assets/*": "./assets/*",
+    "./documents/*": "./documents/*"
   },
   "files": [
     "dist",
     "assets",
-    "examples",
+    "documents",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsc && node -e \"import('node:fs').then(m => m.chmodSync('dist/cli.js', 0o755))\"",
-    "prepare": "tsc && node -e \"import('node:fs').then(m => m.chmodSync('dist/cli.js', 0o755))\"",
+    "build": "tsc && node -e \"import('node:fs').then(m => m.chmodSync('dist/src/cli.js', 0o755))\"",
+    "prepare": "tsc && node -e \"import('node:fs').then(m => m.chmodSync('dist/src/cli.js', 0o755))\"",
     "typecheck": "tsc --noEmit",
-    "test": "tsc && node -e \"import('node:fs').then(m => m.chmodSync('dist/cli.js', 0o755))\" && node --test tests/*.test.mjs",
-    "cli": "node dist/cli.js"
+    "test": "tsc && node -e \"import('node:fs').then(m => m.chmodSync('dist/src/cli.js', 0o755))\" && node --test tests/*.test.mjs",
+    "cli": "node dist/src/cli.js"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",

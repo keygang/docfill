@@ -6,11 +6,11 @@ export const A4_HEIGHT = 841.89;
 export const BLACK = rgb(0, 0, 0);
 
 export const FONT_ASSETS = {
-  sansRegular: 'fonts/Arimo-Regular.ttf',
-  sansBold: 'fonts/Arimo-Bold.ttf',
-  serifRegular: 'fonts/Tinos-Regular.ttf',
-  serifBold: 'fonts/Tinos-Bold.ttf',
-  serifItalic: 'fonts/Tinos-Italic.ttf',
+  sansRegular: 'assets/fonts/Arimo-Regular.ttf',
+  sansBold: 'assets/fonts/Arimo-Bold.ttf',
+  serifRegular: 'assets/fonts/Tinos-Regular.ttf',
+  serifBold: 'assets/fonts/Tinos-Bold.ttf',
+  serifItalic: 'assets/fonts/Tinos-Italic.ttf',
 } as const;
 
 export function createCachedAssetLoader(loader: AssetLoader): AssetLoader {

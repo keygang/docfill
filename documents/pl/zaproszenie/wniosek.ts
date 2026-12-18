@@ -10,8 +10,8 @@ import {
   drawRightText,
   drawSingleLineFit,
   drawWrappedLines,
-} from '../../../pdf.js';
-import { AssetLoader, FieldRegion, formatDotDate } from '../../../types.js';
+} from '../../../src/core/pdf.js';
+import { AssetLoader, FieldRegion, formatDotDate } from '../../../src/core/types.js';
 import {
   InviteeConfig,
   ZaproszenieConfig,
@@ -23,7 +23,7 @@ import {
 } from './schema.js';
 
 export const WNIOSEK_TEMPLATE_ASSET =
-  'templates/pl/zaproszenie/wniosek_o_wpisanie_zaproszenia.pdf';
+  'documents/pl/zaproszenie/templates/wniosek_o_wpisanie_zaproszenia.pdf';
 
 export async function generateWniosekPdf(
   cfg: ZaproszenieConfig,

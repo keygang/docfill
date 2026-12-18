@@ -1,5 +1,5 @@
-import { FONT_ASSETS, createCachedAssetLoader } from '../../../pdf.js';
-import { AssetLoader, DocumentTemplate, GeneratedFile } from '../../../types.js';
+import { FONT_ASSETS, createCachedAssetLoader } from '../../../src/core/pdf.js';
+import { AssetLoader, DocumentTemplate, GeneratedFile } from '../../../src/core/types.js';
 import { OSWIADCZENIE_FIELD_REGIONS, generateOswiadczeniePdf } from './oswiadczenie.js';
 import {
   PL_ZAPROSZENIE_ID,

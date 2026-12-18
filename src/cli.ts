@@ -11,7 +11,7 @@ import {
 } from './core/index.js';
 import { generateFromYamlFile } from './node.js';
 
-const PACKAGE_JSON_PATH = fileURLToPath(new URL('../package.json', import.meta.url));
+const PACKAGE_JSON_PATH = fileURLToPath(new URL('../../package.json', import.meta.url));
 
 async function readVersion(): Promise<string> {
   const raw = await readFile(PACKAGE_JSON_PATH, 'utf8');

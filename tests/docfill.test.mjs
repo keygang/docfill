@@ -14,18 +14,19 @@ import {
   plZaproszenieTemplate,
   renderFromYaml,
   resolveTemplate,
-} from '../dist/core/index.js';
+} from '../dist/src/core/index.js';
 import {
   resolvedPeriodFrom,
   resolvedPeriodTo,
   resolvedPurpose,
-} from '../dist/core/templates/pl/zaproszenie/index.js';
-import { createNodeAssetLoader } from '../dist/node.js';
+} from '../dist/documents/pl/zaproszenie/index.js';
+import { createNodeAssetLoader } from '../dist/src/node.js';
 
 const execFileAsync = promisify(execFile);
 const ROOT_DIR = fileURLToPath(new URL('..', import.meta.url));
-const CLI_PATH = path.join(ROOT_DIR, 'dist', 'cli.js');
-const EXAMPLE_YAML_PATH = path.join(ROOT_DIR, 'examples', 'pl-zaproszenie.yaml');
+const CLI_PATH = path.join(ROOT_DIR, 'dist', 'src', 'cli.js');
+const ZAPROSZENIE_DIR = path.join(ROOT_DIR, 'documents', 'pl', 'zaproszenie');
+const EXAMPLE_YAML_PATH = path.join(ZAPROSZENIE_DIR, 'example.yaml');
 
 async function collectTsFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -41,9 +42,11 @@ async function collectTsFiles(dir) {
   return files;
 }
 
-test('src/core stays 100% browser-safe (no Node-only imports or globals)', async () => {
-  const coreDir = path.join(ROOT_DIR, 'src', 'core');
-  const files = await collectTsFiles(coreDir);
+test('src/core and documents/ stay 100% browser-safe (no Node-only imports or globals)', async () => {
+  const files = [
+    ...(await collectTsFiles(path.join(ROOT_DIR, 'src', 'core'))),
+    ...(await collectTsFiles(path.join(ROOT_DIR, 'documents'))),
+  ];
   assert.ok(files.length > 0);
 
   for (const file of files) {
@@ -121,6 +124,26 @@ test('renders valid 8-page Wniosek and 1-page Oswiadczenie PDFs', async () => {
     noOwnerFiles.map((f) => f.path),
     ['01_IVANOV_IVAN/wniosek.pdf'],
   );
+});
+
+test('bundled example-output PDFs and official blank templates exist and are valid', async () => {
+  const wniosekTemplate = await stat(
+    path.join(ZAPROSZENIE_DIR, 'templates', 'wniosek_o_wpisanie_zaproszenia.pdf'),
+  );
+  const zgodaTemplate = await stat(
+    path.join(ZAPROSZENIE_DIR, 'templates', 'zgoda_wlasciciela_lokalu.docx'),
+  );
+  assert.ok(wniosekTemplate.size > 10_000);
+  assert.ok(zgodaTemplate.size > 5_000);
+
+  const sampleWniosek = await PDFDocument.load(
+    await readFile(path.join(ZAPROSZENIE_DIR, 'example-output', 'wniosek.pdf')),
+  );
+  const sampleOsw = await PDFDocument.load(
+    await readFile(path.join(ZAPROSZENIE_DIR, 'example-output', 'oswiadczenie.pdf')),
+  );
+  assert.equal(sampleWniosek.getPageCount(), 8);
+  assert.equal(sampleOsw.getPageCount(), 1);
 });
 
 test('CLI list, init, validate, and generate work end-to-end', async () => {

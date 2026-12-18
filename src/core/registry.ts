@@ -1,6 +1,6 @@
 import yaml from 'js-yaml';
 import { AssetLoader, DocumentTemplate, GeneratedFile, ValidationIssue } from './types.js';
-import { plZaproszenieTemplate } from './templates/pl/zaproszenie/index.js';
+import { plZaproszenieTemplate } from '../../documents/pl/zaproszenie/index.js';
 
 const registry = new Map<string, DocumentTemplate<any>>();
 

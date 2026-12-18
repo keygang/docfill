@@ -1,5 +1,5 @@
 export interface AssetLoader {
-  /** Load a binary asset by path relative to `assets/` (e.g. "fonts/Arimo-Regular.ttf"). */
+  /** Load a binary asset by path relative to the package root (e.g. "assets/fonts/Arimo-Regular.ttf"). */
   load(assetPath: string): Promise<Uint8Array>;
 }
 
@@ -41,7 +41,7 @@ export interface DocumentTemplate<TConfig = unknown> {
   readonly description: string;
   /** ISO 3166-1 alpha-2 country code (e.g. "PL") or "generic". */
   readonly country: string;
-  /** Relative asset paths required under `assets/`. */
+  /** Relative asset paths required from the package root. */
   readonly assets: readonly string[];
   /** Optional interactive field regions for web UI preview overlays. */
   readonly fieldRegions?: Record<string, FieldRegion>;

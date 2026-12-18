@@ -11,10 +11,10 @@ import {
   todayIsoDate,
 } from './core/index.js';
 
-export const DEFAULT_ASSETS_DIR = fileURLToPath(new URL('../assets', import.meta.url));
+export const DEFAULT_ASSETS_ROOT = fileURLToPath(new URL('../..', import.meta.url));
 
-export function createNodeAssetLoader(assetsDir = DEFAULT_ASSETS_DIR): AssetLoader {
-  const root = path.resolve(assetsDir);
+export function createNodeAssetLoader(rootDir = DEFAULT_ASSETS_ROOT): AssetLoader {
+  const root = path.resolve(rootDir);
   return createCachedAssetLoader({
     async load(assetPath: string): Promise<Uint8Array> {
       const normalized = assetPath.replace(/^\/+/, '');
@@ -51,7 +51,7 @@ export async function writeGeneratedFiles(
 export interface GenerateFileOptions {
   templateId?: string;
   outputDir?: string;
-  assetsDir?: string;
+  assetsRoot?: string;
 }
 
 export interface GenerateFileResult {
@@ -66,7 +66,7 @@ export async function generateFromYamlFile(
   options?: GenerateFileOptions,
 ): Promise<GenerateFileResult> {
   const yamlText = await readFile(configPath, 'utf8');
-  const assets = createNodeAssetLoader(options?.assetsDir);
+  const assets = createNodeAssetLoader(options?.assetsRoot);
   const result = await renderFromYaml(yamlText, assets, {
     templateId: options?.templateId,
   });

@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Personal configs, local archives, and generated output
+config.yaml
+*.local.yaml
+*.local.yml
+output/
+_archive/
+linkedin_comparison.png
+
+# Ignore arbitrary PDFs except bundled template assets
+*.pdf
+!assets/**/*.pdf
+
+# Logs and OS files
+*.log
+.DS_Store

@@ -1,0 +1,86 @@
+# Example configuration for Polish Invitation (MUW Warszawa)
+# Generate starter config:  docfill init pl/zaproszenie config.yaml
+# Render PDFs:              docfill config.yaml
+
+template: "pl/zaproszenie"
+
+submission:
+  authority: "Mazowiecki Urząd Wojewódzki w Warszawie"
+  place: "Warszawa"
+  date: "2026-06-01" # or null to leave blank for handwriting
+
+inviter:
+  entity_type: "private" # "private" or "legal"
+  surname: "KOWALSKI"
+  given_names: "JAN"
+  birth_date: "1990-01-15"
+  birth_place: "WARSZAWA"
+  nationality: "POLSKIE"
+  address:
+    city: "WARSZAWA"
+    street: "MARSZAŁKOWSKA"
+    house_number: "10"
+    apartment_number: "5"
+    postal_code: "00-001"
+  phone: "500600700"
+  identity_document:
+    type: "PASZPORT"
+    series: "AB"
+    number: "1234567"
+    regon: null
+  financial_resources: "Aktualne saldo konta bankowego (dokument generowany elektronicznie) oraz zaświadczenie o zatrudnieniu i wysokości zarobków"
+  dependents_count: 0
+  invited_last_year_count: 0
+
+accommodation:
+  type: "other" # "other" or "inviter_dwelling"
+  legal_title: "Oświadczenie właściciela lokalu o wyrażeniu zgody na zamieszkanie z dnia 01.06.26"
+  usable_area_m2: 50
+  registered_permanently: 1
+  registered_temporarily: 0
+  other_description: null
+  address:
+    city: "WARSZAWA"
+    street: "PRZYKŁADOWA"
+    house_number: "1"
+    apartment_number: "2"
+    postal_code: "02-001"
+  # Set owner to null to skip generating oswiadczenie.pdf
+  owner:
+    surname: "Nowak"
+    given_name: "Piotr"
+    residence_address: "Warszawa, ul. Przykładowa 1/2"
+    residence_postal_code: "02-001"
+    document_number: "CD9876543"
+    property_address: "Warszawa, ul. Przykładowa, 1, 2, 02-001"
+
+defaults:
+  purpose: "Odwiedziny rodziny"
+  period_from: "2026-07-01"
+  period_to: "2027-06-30"
+  attachments:
+    - "Zgoda właściciela lokalu na zamieszkanie oraz wypis z księgi wieczystej"
+    - "Wyciąg z rachunku bankowego z potwierdzeniem salda"
+    - "Zaświadczenie o zatrudnieniu i wysokości zarobków"
+    - "Kopia dokumentu podróży (paszportu) zapraszanego cudzoziemca"
+    - "Potwierdzenie dokonania opłaty skarbowej w wysokości 27 zł za złożony wniosek"
+
+invitees:
+  - surname: "IVANOV"
+    previous_surnames: ""
+    given_names: "IVAN"
+    father_name: "PETR"
+    sex: "M" # "M" or "K"
+    birth_date: "1985-05-20"
+    birth_place: "MIŃSK"
+    birth_country: "BIAŁORUŚ"
+    nationality: "BIAŁORUSKIE"
+    relationship: "BRAT"
+    travel_document: "MP1234567"
+    address:
+      city: "MIŃSK"
+      street: "LENINA"
+      house_number: "10"
+      apartment_number: "25"
+      postal_code: "220001"
+      country: "BIAŁORUŚ"

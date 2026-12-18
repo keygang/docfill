@@ -21,18 +21,19 @@ Requires Node.js >= 20.
 ```bash
 git clone https://github.com/keygang/docfill.git
 cd docfill
-pnpm install
-pnpm build
+npm install
 
 # List templates
-pnpm cli list
+node dist/src/cli.js list
 
-# Create a starter YAML config
-pnpm cli init pl/zaproszenie config.yaml
+# Create a starter YAML config (or copy documents/pl/zaproszenie/example.yaml)
+node dist/src/cli.js init pl/zaproszenie config.yaml
 
 # Edit config.yaml, then generate PDFs
-pnpm cli config.yaml
+node dist/src/cli.js config.yaml
 ```
+
+Optional: run `npm link` once to use the `docfill` command globally from any folder. (`pnpm install` also works.)
 
 Generated PDFs are written to `output/<subdir>/` by default (override with `-o`).
 
